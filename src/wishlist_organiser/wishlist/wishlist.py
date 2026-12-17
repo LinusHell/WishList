@@ -1,20 +1,20 @@
-from dataclasses import dataclass,field
+from dataclasses import dataclass, field
 from datetime import date
+
+from .owner import Owner
 from .wish import Wish
-from .owner import owner
+
 
 @dataclass
-class WishList():
-    owner_info: owner
+class WishList:
+    owner_info: Owner
     wishes: list[Wish] = field(default_factory=list)
-    occasion: str | None = None
+    occasion: str = ""
     show_last_updated: bool = False
-    comment: str | None = None
+    comment: str = ""
     not_wanted: list[str] = field(default_factory=list)
-    _last_updated: date = field(init=False, default = date.today())
+    _last_updated: date = field(init=False, default_factory=date.today)
 
     @property
     def last_updated(self):
         return self._last_updated
-    
-    
